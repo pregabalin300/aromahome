@@ -24,11 +24,72 @@
                 <a href="contacts.html" class="text-[#6B5B4F] text-sm no-underline hover:text-[#C97B5A] transition-colors">Контакты</a>
             </nav>
 
-            <!-- ВОТ ЭТОТ БЛОК НУЖЕН ДЛЯ СКРИПТА -->
             <div class="header-actions flex items-center gap-5">
-                <input type="text" aria-label="Поиск свечи" placeholder="Поиск свечи" class="px-4 py-2 border border-[#E0D5C5] rounded-full text-[13px] w-[220px] bg-white outline-none placeholder:text-[#7A6A5C] focus:border-[#C97B5A] transition-colors">
+                <input type="text" id="header-search" name="search" aria-label="Поиск свечи" placeholder="Поиск свечи" class="px-4 py-2 border border-[#E0D5C5] rounded-full text-[13px] w-[220px] bg-white outline-none placeholder:text-[#7A6A5C] focus:border-[#C97B5A] transition-colors">
                 <a href="account.html" aria-label="Избранное" class="text-[#6B5B4F] hover:text-[#C97B5A] p-1.5 rounded-md transition-colors" title="Избранное">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
                 </a>
                 <a href="cart.html" aria-label="Корзина" class="text-[#6B5B4F] hover:text-[#C97B5A] p-1.5 rounded-md transition-colors" title="Корзина">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                </a>
+                <a href="login.html" class="login-link text-sm text-[#3E2C23] no-underline hover:text-[#C97B5A] transition-colors">Войти</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="py-[60px] flex-grow">
+        <div class="max-w-[1160px] mx-auto px-5">
+            <div class="text-[11px] tracking-[1.5px] text-[#9E5335] uppercase mb-3">Мой аккаунт</div>
+            <h1 class="font-serif text-[36px] text-[#3E2C23] mb-8 font-normal">Личный кабинет</h1>
+
+            <div class="grid grid-cols-[240px_1fr] gap-10 items-start">
+                <!-- Боковое меню -->
+                <aside class="account-sidebar bg-white p-5 rounded-[10px] border border-[#EFE9E0] flex flex-col gap-1">
+                    <a href="#profile" class="px-4 py-3 rounded-md text-sm bg-[#F5F0E8] text-[#3E2C23] font-semibold no-underline transition-colors" onclick="showTab('profile', event)">Личные данные</a>
+                    <a href="#orders" class="px-4 py-3 rounded-md text-sm text-[#6B5B4F] no-underline hover:bg-[#FAF7F2] transition-colors" onclick="showTab('orders', event)">Мои заказы</a>
+                    <a href="#favorites" class="px-4 py-3 rounded-md text-sm text-[#6B5B4F] no-underline hover:bg-[#FAF7F2] transition-colors" onclick="showTab('favorites', event)">Избранное</a>
+                    <a href="#logout" class="px-4 py-3 rounded-md text-sm text-[#9E5335] no-underline hover:bg-[#FAF7F2] transition-colors mt-2 border-t border-[#EFE9E0]" onclick="logout(event)">Выйти</a>
+                </aside>
+
+                <!-- Контент вкладок -->
+                <div class="bg-white p-8 rounded-[10px] border border-[#EFE9E0] min-h-[360px]">
+                    <div id="tab-profile" class="account-tab">
+                        <h2 class="font-serif text-[24px] text-[#3E2C23] mb-5">Личные данные</h2>
+                        <div id="profile-info"></div>
+                    </div>
+
+                    <div id="tab-orders" class="account-tab hidden">
+                        <h2 class="font-serif text-[24px] text-[#3E2C23] mb-5">История заказов</h2>
+                        <div id="orders-list"></div>
+                    </div>
+
+                    <div id="tab-favorites" class="account-tab hidden">
+                        <h2 class="font-serif text-[24px] text-[#3E2C23] mb-5">Избранные товары</h2>
+                        <div class="grid grid-cols-3 gap-6" id="favorites-list"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Подвал -->
+    <footer class="bg-white py-10 border-t border-[#EFE9E0] mt-[60px]">
+        <div class="max-w-[1160px] mx-auto px-5 flex justify-between items-center flex-wrap gap-5">
+            <div>
+                <div class="font-serif text-xl text-[#3E2C23]">AromaHome</div>
+                <div class="text-xs text-[#6B5B4F]">Аромат, который остается с вами</div>
+            </div>
+            <div class="flex gap-6 text-[13px] text-[#6B5B4F]">
+                <a href="catalog.html" class="hover:text-[#C97B5A] transition-colors">Каталог</a>
+                <a href="about.html" class="hover:text-[#C97B5A] transition-colors">О магазине</a>
+                <a href="delivery.html" class="hover:text-[#C97B5A] transition-colors">Доставка</a>
+                <a href="contacts.html" class="hover:text-[#C97B5A] transition-colors">Контакты</a>
+            </div>
+            <div class="text-xs text-[#6B5B4F]">© 2026 AromaHome</div>
+        </div>
+    </footer>
+
+    <script src="js/account.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>
