@@ -11,31 +11,32 @@ async function loadProducts() {
 
         container.innerHTML = '';
 
-    list.forEach(product => {
-        const card = document.createElement('div');
-        card.className = 'product-card';
-        card.dataset.aroma = product.aroma;
-        card.dataset.wax = product.wax_type;
-        card.dataset.price = product.price;
-        card.dataset.id = product.product_id;
+        list.forEach(product => {
+            const card = document.createElement('div');
+            card.className = 'product-card';
+            card.dataset.aroma = product.aroma;
+            card.dataset.wax = product.wax_type;
+            card.dataset.price = product.price;
+            card.dataset.id = product.product_id;
 
-        card.innerHTML = `
-            <a href="product.html?id=${product.product_id}" class="block no-underline text-inherit">
-                <div class="bg-[#EFE6D9] rounded-lg h-[220px] flex items-center justify-center mb-4 overflow-hidden">
-                    ${product.image_url 
-                        ? `<img src="${product.image_url}" alt="${product.product_name}" class="w-full h-full object-cover">` 
-                        : '<span class="text-[#B5A99A] text-xs tracking-widest">ФОТО</span>'}
+            card.innerHTML = `
+                <a href="product.html?id=${product.product_id}" class="block no-underline text-inherit">
+                    <div class="bg-[#EFE6D9] rounded-lg h-[220px] flex items-center justify-center mb-4 overflow-hidden">
+                        ${product.image_url
+                            ? `<img src="${product.image_url}" alt="${product.product_name}" class="w-full h-full object-cover">`
+                            : '<span class="text-[#6B5B4F] text-xs tracking-widest">ФОТО</span>'}
+                    </div>
+                    <h2 class="font-serif text-[17px] text-[#3E2C23] mb-1">${product.product_name}</h2>
+                    <p class="text-xs text-[#6B5B4F] mb-2.5">${product.aroma} · ${product.stock} шт.</p>
+                </a>
+                <div class="flex justify-between items-center">
+                    <span class="text-[15px] text-[#3E2C23] font-semibold">${product.price} ₽</span>
+                    <button type="button" class="icon-btn text-[#6B5B4F] hover:text-[#9E5335] transition-colors cursor-pointer" aria-label="Добавить в избранное: ${product.product_name}" aria-pressed="false" onclick="event.preventDefault(); event.stopPropagation(); toggleFavoriteFromCatalog(${product.product_id}, this);">♡</button>
                 </div>
-                <h3 class="font-serif text-[17px] text-[#3E2C23] mb-1">${product.product_name}</h3>
-                <p class="text-xs text-[#9B8B7A] mb-2.5">${product.aroma} · ${product.stock} шт.</p>
-            </a>
-            <div class="flex justify-between items-center">
-                <span class="text-[15px] text-[#3E2C23] font-semibold">${product.price} ₽</span>
-                <button class="text-[#6B5B4F] hover:text-[#C97B5A] transition-colors" onclick="event.preventDefault(); event.stopPropagation(); toggleFavoriteFromCatalog(${product.product_id}, this);">♡</button>
-            </div>
-        `;
-        container.appendChild(card);
-    });
+            `;
+            container.appendChild(card);
+        });
+
         updateFavoriteIcons();
 
         const countEl = document.getElementById('product-count');
@@ -52,7 +53,7 @@ async function loadProducts() {
 }
 
 function initFilters() {
-    const checkboxes = document.querySelectorAll('.filters input[type="checkbox"]');
+    const checkboxes = document.querySelectorAll('.filters input[type="checkbox"], aside input[type="checkbox"]');
     const priceRange = document.querySelector('.price-range');
     const countEl = document.getElementById('product-count');
 
@@ -60,24 +61,21 @@ function initFilters() {
         const selectedAromas = [];
         const selectedWaxes = [];
 
-        // Находим все чекбоксы внутри фильтров
         const allCheckboxes = document.querySelectorAll('aside input[type="checkbox"]');
 
-        // Первые 5 — это ароматы, следующие 3 — воск
         allCheckboxes.forEach((cb, index) => {
             if (cb.checked) {
-            const label = cb.parentElement.textContent.trim();
+                const label = cb.parentElement.textContent.trim();
                 if (index < 5) {
                     selectedAromas.push(label);
                 } else {
-                selectedWaxes.push(label);
+                    selectedWaxes.push(label);
                 }
             }
         });
 
-        const maxPrice = parseInt(priceRange.value);
+        const maxPrice = priceRange ? parseInt(priceRange.value, 10) : 3500;
 
-        // Обновляем отображение текущей цены
         const priceValueEl = document.getElementById('price-value');
         if (priceValueEl) {
             priceValueEl.textContent = `${maxPrice} ₽`;
@@ -89,7 +87,7 @@ function initFilters() {
         cards.forEach(card => {
             const aroma = card.dataset.aroma;
             const wax = card.dataset.wax;
-            const price = parseInt(card.dataset.price);
+            const price = parseInt(card.dataset.price, 10);
 
             const aromaMatch = selectedAromas.length === 0 || selectedAromas.includes(aroma);
             const waxMatch = selectedWaxes.length === 0 || selectedWaxes.includes(wax);
@@ -113,20 +111,20 @@ function initFilters() {
         priceRange.addEventListener('input', applyFilters);
     }
 
-    // Сортировка
     const sortSelect = document.getElementById('sort-select');
     if (sortSelect) {
         sortSelect.addEventListener('change', () => {
             const grid = document.querySelector('.catalog-grid');
+            if (!grid) return;
             const cards = Array.from(grid.querySelectorAll('.product-card'));
 
             const mode = sortSelect.value;
 
             cards.sort((a, b) => {
-                const priceA = parseInt(a.dataset.price);
-                const priceB = parseInt(b.dataset.price);
-                const idA = parseInt(a.dataset.id);
-                const idB = parseInt(b.dataset.id);
+                const priceA = parseInt(a.dataset.price, 10);
+                const priceB = parseInt(b.dataset.price, 10);
+                const idA = parseInt(a.dataset.id, 10);
+                const idB = parseInt(b.dataset.id, 10);
 
                 if (mode === 'cheap') return priceA - priceB;
                 if (mode === 'expensive') return priceB - priceA;
@@ -140,22 +138,23 @@ function initFilters() {
         });
     }
 
-    // Применяем фильтры сразу при загрузке
     applyFilters();
 }
 
 document.addEventListener('DOMContentLoaded', loadProducts);
 
 function toggleFavoriteFromCatalog(productId, el) {
-    let favorites = JSON.parse(localStorage.getItem('favorites') || '[]');
+    const favorites = JSON.parse(localStorage.getItem('favorites') || '[]');
     const index = favorites.indexOf(productId);
 
     if (index === -1) {
         favorites.push(productId);
         el.textContent = '♥';
+        el.setAttribute('aria-pressed', 'true');
     } else {
         favorites.splice(index, 1);
         el.textContent = '♡';
+        el.setAttribute('aria-pressed', 'false');
     }
 
     localStorage.setItem('favorites', JSON.stringify(favorites));
@@ -164,10 +163,12 @@ function toggleFavoriteFromCatalog(productId, el) {
 function updateFavoriteIcons() {
     const favorites = JSON.parse(localStorage.getItem('favorites') || '[]');
     document.querySelectorAll('.product-card').forEach(card => {
-        const id = parseInt(card.dataset.id);
+        const id = parseInt(card.dataset.id, 10);
         const icon = card.querySelector('.icon-btn');
-        if (icon && favorites.includes(id)) {
-            icon.textContent = '♥';
+        if (icon) {
+            const isFav = favorites.includes(id);
+            icon.textContent = isFav ? '♥' : '♡';
+            icon.setAttribute('aria-pressed', isFav ? 'true' : 'false');
         }
     });
 }

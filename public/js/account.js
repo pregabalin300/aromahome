@@ -2,15 +2,17 @@ function showTab(tab, event) {
     if (event) event.preventDefault();
 
     document.querySelectorAll('.account-tab').forEach(t => t.classList.add('hidden'));
-    document.getElementById('tab-' + tab).classList.remove('hidden');
+    const activeTab = document.getElementById('tab-' + tab);
+    if (activeTab) activeTab.classList.remove('hidden');
 
-    document.querySelectorAll('.account-sidebar a').forEach(m => {
+    document.querySelectorAll('.account-sidebar a, aside a').forEach(m => {
         m.classList.remove('bg-[#F5F0E8]', 'text-[#3E2C23]', 'font-semibold');
         m.classList.add('text-[#6B5B4F]');
     });
     if (event && event.target) {
-        event.target.classList.add('bg-[#F5F0E8]', 'text-[#3E2C23]', 'font-semibold');
-        event.target.classList.remove('text-[#6B5B4F]');
+        const link = event.target.closest('a') || event.target;
+        link.classList.add('bg-[#F5F0E8]', 'text-[#3E2C23]', 'font-semibold');
+        link.classList.remove('text-[#6B5B4F]');
     }
 
     if (tab === 'orders') loadOrders();
@@ -21,17 +23,18 @@ function showTab(tab, event) {
 function loadProfile() {
     const user = JSON.parse(localStorage.getItem('user') || 'null');
     const container = document.getElementById('profile-info');
+    if (!container) return;
 
     if (!user) {
-        container.innerHTML = '<p class="text-[#9B8B7A]">Вы не авторизованы. <a href="login.html" class="text-[#C97B5A]">Войти</a></p>';
+        container.innerHTML = '<p class="text-[#6B5B4F]">Вы не авторизованы. <a href="login.html" class="text-[#9E5335] underline">Войти</a></p>';
         return;
     }
 
     container.innerHTML = `
         <div class="bg-[#FAF7F2] p-6 rounded-lg max-w-[400px] border border-[#EFE9E0]">
-            <p class="text-[12px] uppercase tracking-widest text-[#9B8B7A] mb-1">Имя</p>
+            <p class="text-[12px] uppercase tracking-widest text-[#6B5B4F] mb-1">Имя</p>
             <p class="text-[15px] text-[#3E2C23] mb-4">${user.user_name}</p>
-            <p class="text-[12px] uppercase tracking-widest text-[#9B8B7A] mb-1">Email</p>
+            <p class="text-[12px] uppercase tracking-widest text-[#6B5B4F] mb-1">Email</p>
             <p class="text-[15px] text-[#3E2C23]">${user.email}</p>
         </div>
     `;
@@ -40,9 +43,10 @@ function loadProfile() {
 async function loadOrders() {
     const container = document.getElementById('orders-list');
     const user = JSON.parse(localStorage.getItem('user') || 'null');
+    if (!container) return;
 
     if (!user) {
-        container.innerHTML = '<p class="text-[#9B8B7A]">Войдите в аккаунт, чтобы видеть заказы.</p>';
+        container.innerHTML = '<p class="text-[#6B5B4F]">Войдите в аккаунт, чтобы видеть заказы.</p>';
         return;
     }
 
@@ -51,7 +55,7 @@ async function loadOrders() {
         const orders = await response.json();
 
         if (orders.length === 0) {
-            container.innerHTML = '<p class="text-[#9B8B7A]">У вас пока нет заказов.</p>';
+            container.innerHTML = '<p class="text-[#6B5B4F]">У вас пока нет заказов.</p>';
             return;
         }
 
@@ -72,22 +76,23 @@ async function loadOrders() {
                 <div><strong class="text-[#3E2C23]">№ ${order.order_id}</strong></div>
                 <div>${date}</div>
                 <div>${order.delivery_method || 'Курьер'}</div>
-                <div class="text-[#7A8B6F] font-semibold">${status} · ${order.total_price} ₽</div>
+                <div class="text-[#4F5E46] font-semibold">${status} · ${order.total_price} ₽</div>
             `;
             container.appendChild(row);
         });
     } catch (error) {
         console.error(error);
-        container.innerHTML = '<p class="text-red-500">Не удалось загрузить заказы.</p>';
+        container.innerHTML = '<p class="text-red-700">Не удалось загрузить заказы.</p>';
     }
 }
 
 async function loadFavorites() {
     const favorites = JSON.parse(localStorage.getItem('favorites') || '[]');
     const container = document.getElementById('favorites-list');
+    if (!container) return;
 
     if (favorites.length === 0) {
-        container.innerHTML = '<p class="text-[#9B8B7A] col-span-3">Вы ещё ничего не добавили в избранное.</p>';
+        container.innerHTML = '<p class="text-[#6B5B4F] col-span-3">Вы ещё ничего не добавили в избранное.</p>';
         return;
     }
 
@@ -102,16 +107,16 @@ async function loadFavorites() {
         card.innerHTML = `
             <a href="product.html?id=${product.product_id}" class="block no-underline text-inherit">
                 <div class="bg-[#EFE6D9] rounded-lg h-[220px] flex items-center justify-center mb-4 overflow-hidden">
-                    ${product.image_url 
-                        ? `<img src="${product.image_url}" alt="${product.product_name}" class="w-full h-full object-cover">` 
-                        : '<span class="text-[#B5A99A] text-xs tracking-widest">ФОТО</span>'}
+                    ${product.image_url
+                        ? `<img src="${product.image_url}" alt="${product.product_name}" class="w-full h-full object-cover">`
+                        : '<span class="text-[#6B5B4F] text-xs tracking-widest">ФОТО</span>'}
                 </div>
-                <h3 class="font-serif text-[17px] text-[#3E2C23] mb-1">${product.product_name}</h3>
-                <p class="text-xs text-[#9B8B7A] mb-2.5">${product.aroma}</p>
+                <h2 class="font-serif text-[17px] text-[#3E2C23] mb-1">${product.product_name}</h2>
+                <p class="text-xs text-[#6B5B4F] mb-2.5">${product.aroma}</p>
             </a>
             <div class="flex justify-between items-center">
                 <span class="text-[15px] text-[#3E2C23] font-semibold">${product.price} ₽</span>
-                <span class="text-[#C97B5A] text-lg">♥</span>
+                <span class="text-[#9E5335] text-lg" aria-hidden="true">♥</span>
             </div>
         `;
         container.appendChild(card);

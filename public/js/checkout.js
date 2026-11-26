@@ -1,9 +1,10 @@
 async function loadSummary() {
     const cart = JSON.parse(localStorage.getItem('cart') || '[]');
     const summary = document.getElementById('checkout-summary');
+    if (!summary) return;
 
     if (cart.length === 0) {
-        summary.innerHTML = '<p class="text-[#9B8B7A]">Корзина пуста.</p>';
+        summary.innerHTML = '<p class="text-[#6B5B4F]">Корзина пуста.</p>';
         return;
     }
 
@@ -27,7 +28,7 @@ async function loadSummary() {
     });
 
     summary.innerHTML = `
-        <h3 class="font-serif text-[22px] text-[#3E2C23] mb-5">Ваш заказ</h3>
+        <h2 class="font-serif text-[22px] text-[#3E2C23] mb-5">Ваш заказ</h2>
         ${itemsHtml}
         <div class="flex justify-between text-[18px] font-semibold text-[#3E2C23] pt-4 border-t border-[#EFE9E0] mt-4">
             <span>Итого</span>
@@ -81,15 +82,13 @@ async function submitOrder(event) {
 
         if (!response.ok) throw new Error('Ошибка оформления');
 
-        // Очищаем корзину
         localStorage.removeItem('cart');
 
-        // Прячем форму и показываем успех
-        document.querySelector('.grid.grid-cols-\\[1fr_400px\\]').classList.add('hidden');
-        document.querySelector('.text-\\[11px\\].tracking-\\[1\\.5px\\].text-\\[\\#C97B5A\\]').classList.add('hidden');
-        document.querySelector('h1.font-serif').classList.add('hidden');
-        document.querySelector('p.text-sm.text-\\[\\#6B5B4F\\]').classList.add('hidden');
+        document.querySelector('.grid.grid-cols-\\[1fr_400px\\]')?.classList.add('hidden');
+        document.querySelector('.text-\\[11px\\].tracking-\\[1\\.5px\\]')?.classList.add('hidden');
+        document.querySelector('h1.font-serif')?.classList.add('hidden');
 
+        const container = document.querySelector('main .max-w-\\[1160px\\]') || document.querySelector('section .max-w-\\[1160px\\]');
         const success = document.createElement('div');
         success.className = 'text-center py-[60px] px-5 bg-white rounded-[10px] border border-[#EFE9E0] mt-[40px]';
         success.innerHTML = `
@@ -97,7 +96,7 @@ async function submitOrder(event) {
             <p class="text-[15px] text-[#6B5B4F] mb-6">Мы свяжемся с вами по телефону ${phone} для подтверждения.</p>
             <a href="catalog.html" class="inline-block px-8 py-3.5 bg-[#4A3728] text-white no-underline rounded-md text-[13px] tracking-[1px] uppercase hover:bg-[#3A2A1E] transition-colors">Вернуться в каталог</a>
         `;
-        document.querySelector('section .max-w-\\[1160px\\]').appendChild(success);
+        if (container) container.appendChild(success);
     } catch (error) {
         console.error('Ошибка оформления заказа:', error);
         alert('Не удалось оформить заказ. Попробуйте еще раз.');

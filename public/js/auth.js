@@ -1,3 +1,11 @@
+async function parseJsonSafe(response) {
+    try {
+        return await response.json();
+    } catch {
+        return {};
+    }
+}
+
 async function registerUser(event) {
     event.preventDefault();
 
@@ -23,14 +31,16 @@ async function registerUser(event) {
             body: JSON.stringify({ name, email, password })
         });
 
-        const data = await response.json();
+        const data = await parseJsonSafe(response);
 
         if (!response.ok) {
             alert(data.error || 'Ошибка регистрации');
             return;
         }
 
-        localStorage.setItem('user', JSON.stringify(data.user));
+        if (data.user) {
+            localStorage.setItem('user', JSON.stringify(data.user));
+        }
         window.location.href = 'account.html';
     } catch (error) {
         console.error(error);
@@ -51,14 +61,16 @@ async function loginUser(event) {
             body: JSON.stringify({ email, password })
         });
 
-        const data = await response.json();
+        const data = await parseJsonSafe(response);
 
         if (!response.ok) {
             alert(data.error || 'Ошибка входа');
             return;
         }
 
-        localStorage.setItem('user', JSON.stringify(data.user));
+        if (data.user) {
+            localStorage.setItem('user', JSON.stringify(data.user));
+        }
         window.location.href = 'account.html';
     } catch (error) {
         console.error(error);
@@ -70,8 +82,8 @@ async function loginUser(event) {
 function updateHeader() {
     const user = JSON.parse(localStorage.getItem('user') || 'null');
     const loginLink = document.querySelector('.login-link');
-    
-    if (loginLink && user) {
+
+    if (loginLink && user && user.user_name) {
         loginLink.textContent = user.user_name;
         loginLink.href = 'account.html';
     }
