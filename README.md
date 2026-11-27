@@ -1,10 +1,9 @@
-git add .AromaHome
 Интернет-магазин свечей ручной работы.
 
 ## Технологии
 - Node.js + Express
-- SQL Server (mssql)
-- HTML, CSS, JavaScript
+- Supabase 
+- HTML, tailwind.css, JavaScript
 - Docker
 - GitHub Actions
 
@@ -37,10 +36,10 @@ git add .AromaHome
 - Просмотр логов: `docker compose logs -f`
 
 ## Скриншоты
-![docker compose ps](screenshots/ps.png)
-![Сайт с замочком](screenshots/site.png)
-![Network API](screenshots/network.png)
-![Docker Desktop](screenshots/docker.png)
+![docker compose ps](deploy/screenshots/ps.png)
+![Сайт с замочком](deploy/screenshots/site.png)
+![Network API](deploy/creenshots/network.png)
+![Docker Desktop](deploy/screenshots/docker.png)
 
 ## Список ошибок и способы их устранения
 В ходе выполнения работы критических ошибок при запуске Docker Compose не возникло. 
