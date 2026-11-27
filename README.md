@@ -38,7 +38,7 @@
 ## Скриншоты
 ![docker compose ps](deploy/screenshots/ps.png)
 ![Сайт с замочком](deploy/screenshots/site.png)
-![Network API](deploy/creenshots/network.png)
+![Network API](deploy/screenshots/network.png)
 ![Docker Desktop](deploy/screenshots/docker.png)
 
 ## Список ошибок и способы их устранения
