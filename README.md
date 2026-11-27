@@ -55,10 +55,7 @@
 
 ## Аудит веб-приложения AromaHome (SEO, аналитика, Lighthouse, Core Web Vitals)
 
-Аудит выполнен для проекта `AromaHome` в локальном продакшен-окружении (`https://aromahome.localhost`, Docker Compose с сервисами `app` и `nginx`) в режиме инкогнито на устройстве **Desktop**[cite: 16, 20, 41]. Скриншоты размещены в каталоге `deploy/screenshots/`.
-
-![Состояние сервисов Docker Compose](deploy/screenshots/docker.png)
-![Проверка сетевых запросов в Network](deploy/screenshots/network.png)
+Аудит выполнен для проекта `AromaHome` в локальном продакшен-окружении (`https://aromahome.localhost`, Docker Compose с сервисами `app` и `nginx`) в окне инкогнито на устройстве **Desktop**. Скриншоты хранятся в папке `deploy/screenshots/`.
 
 ### 1. Список проверенных страниц и режим проверки
 
@@ -70,68 +67,116 @@
 | `delivery.html` (`/delivery.html`) | Публичная, есть в `sitemap.xml` | Окно инкогнито, замеры «до» и «после» | Все 4 |
 | `contacts.html` (`/contacts.html`) | Публичная, есть в `sitemap.xml` | Окно инкогнито, замеры «до» и «после» | Все 4 |
 | `product.html?id=1` | Публичная страница товара | Окно инкогнито, замеры «до» и «после» | Все 4 |
-| `login.html`, `cart.html`, `account.html` | Служебные / приватные (`noindex` / закрытые от индексации) | Окно инкогнито (без личных данных пользователей на скриншотах) | Без категории SEO[cite: 16, 20, 41] |
+| `login.html`, `cart.html`, `account.html` | Служебные / приватные (`noindex` / закрытые от индексации) | Окно инкогнито (без личных данных пользователей) | Без категории SEO |
 
 ---
 
-### 2. Результаты Lighthouse («ДО» и «ПОСЛЕ»)
+### 2. Результаты Lighthouse («ПОСЛЕ») и скриншоты «ДО / ПОСЛЕ» по страницам
 
-| Страница | Performance («ПОСЛЕ») | Accessibility («ПОСЛЕ») | Best Practices («ПОСЛЕ») | SEO («ПОСЛЕ») | Скриншот «ДО» | Скриншот «ПОСЛЕ» |
-| :--- | :---: | :---: | :---: | :---: | :--- | :--- |
-| `index.html` | 91 | 100 | 96 | 66 | `![index до](deploy/screenshots/indexbefore.jpg)` | `![index после](deploy/screenshots/indexafter.jpg)` |
-| `catalog.html` | 92 | 100 | 96 | 66 | `![catalog до](deploy/screenshots/catalogbefore.jpg)` | `![catalog после](deploy/screenshots/catalogafter.jpg)` |
-| `about.html` | 98 | 100 | 96 | 66 | `![about до](deploy/screenshots/aboutbefore.jpg)` | `![about после](deploy/screenshots/aboutafter.jpg)` |
-| `delivery.html` | 100 | 100 | 96 | 63 | `![delivery до](deploy/screenshots/deliverybefore.jpg)` | `![delivery после](deploy/screenshots/deliveryafter.jpg)` |
-| `contacts.html` | 99 | 100 | 96 | 66 | `![contacts до](deploy/screenshots/contactsbefore.jpg)` | `![contacts после](deploy/screenshots/contactsafter.jpg)` |
-| `product.html?id=1` | 98 | 100 | 96 | 66 | `![product до](deploy/screenshots/product1before.jpg)` | `![product после](deploy/screenshots/product1after.jpg)`[cite: 2, 3, 4, 5, 6, 7, 41] |
+После восстановления полных шаблонов (`index.html`, `cart.html`, `account.html`), пересборки стилей через `npm run build:css` и перезапуска контейнеров сняты контрольные замеры в инкогнито:
+
+| Страница | Performance | Accessibility | Best Practices | SEO |
+| :--- | :---: | :---: | :---: | :---: |
+| `index.html` | 91 | 100 | 96 | 66 |
+| `catalog.html` | 92 | 100 | 96 | 66 |
+| `about.html` | 98 | 100 | 96 | 66 |
+| `delivery.html` | 100 | 100 | 96 | 63 |
+| `contacts.html` | 99 | 100 | 96 | 66 |
+| `product.html?id=1` | 98 | 100 | 96 | 66 |
+
+#### `index.html` — ДО и ПОСЛЕ
+**До:**
+
+![index.html — до](deploy/screenshots/indexbefore.jpg)
+
+**После:**
+
+![index.html — после](deploy/screenshots/indexafter.jpg)
+
+#### `catalog.html` — ДО и ПОСЛЕ
+**До:**
+
+![catalog.html — до](deploy/screenshots/catalogbefore.jpg)
+
+**После:**
+
+![catalog.html — после](deploy/screenshots/catalogafter.jpg)
+
+#### `about.html` — ДО и ПОСЛЕ
+**До:**
+
+![about.html — до](deploy/screenshots/aboutbefore.jpg)
+
+**После:**
+
+![about.html — после](deploy/screenshots/aboutafter.jpg)
+
+#### `delivery.html` — ДО и ПОСЛЕ
+**До:**
+
+![delivery.html — до](deploy/screenshots/deliverybefore.jpg)
+
+**После:**
+
+![delivery.html — после](deploy/screenshots/deliveryafter.jpg)
+
+#### `contacts.html` — ДО и ПОСЛЕ
+**До:**
+
+![contacts.html — до](deploy/screenshots/contactsbefore.jpg)
+
+**После:**
+
+![contacts.html — после](deploy/screenshots/contactsafter.jpg)
+
+#### `product.html?id=1` — ДО и ПОСЛЕ
+**До:**
+
+![product.html?id=1 — до](deploy/screenshots/product1before.jpg)
+
+**После:**
+
+![product.html?id=1 — после](deploy/screenshots/product1after.jpg)
 
 ---
 
-### 3. Сравнение «ДО» и «ПОСЛЕ»
+### 3. Живые метрики Core Web Vitals и раздел Interactions (`Performance`)
 
-* **Целостность шаблонов и сборка стилей:** восстановлены полные HTML-файлы `index.html`, `cart.html` и `account.html`, пересобран `public/css/output.css` через `npm run build:css`, сервисы перезапущены в Docker Compose[cite: 4, 41].
-* **Доступность (`Accessibility`):** достигнуто значение **100** на всех проверенных страницах за счёт контрастности, подписей элементов управления, семантической разметки и структуры заголовков[cite: 2, 3, 4, 5, 6, 7].
-* **Производительность (`Performance`):** удержана в зелёной зоне (**91–100**) на всех шести страницах[cite: 2, 3, 4, 5, 6, 7].
-
----
-
-### 4. Живые метрики Core Web Vitals и раздел Interactions (`Performance`)
-
-Замер выполнен на странице `catalog.html` в окне инкогнито на вкладке **Performance** (`Local metrics`) после перезагрузки и работы с фильтрами, ползунком цены и сортировкой[cite: 38, 41]:
+Проверка выполнена на странице `catalog.html` в окне инкогнито на вкладке **Performance** (`Local metrics`) после перезагрузки и работы с фильтрами, ползунком цены и сортировкой:
 
 | Метрика | Значение | Оценка | Комментарий |
 | :--- | :---: | :---: | :--- |
 | **LCP** (Largest Contentful Paint) | 0.64 s | Хорошо | Быстрая отрисовка ключевого элемента (`img.w-full.h-full.object-cover`) |
-| **CLS** (Cumulative Layout Shift) | 0.00 | Хорошо | Сдвигов макета во время загрузки не зафиксировано |
-| **INP** (Interaction to Next Paint) | 48 ms | Хорошо | Самое долгое взаимодействие — работа с ползунком цены (`input#price-range-input`)[cite: 30, 38] |
+| **CLS** (Cumulative Layout Shift) | 0.00 | Хорошо | Сдвигов макета при загрузке не зафиксировано |
+| **INP** (Interaction to Next Paint) | 48 ms | Хорошо | Самое долгое взаимодействие — работа с ползунком цены (`input#price-range-input`) |
 
-В списке **Interactions** зафиксированы отклики на действия пользователя (`pointer` по фильтрам, ползунку цены и сортировке в диапазоне `8–48 ms`)[cite: 38].
+В разделе **Interactions** зафиксированы отклики на действия пользователя (`pointer` по элементам фильтров, ползунку цены и селекту сортировки в диапазоне `8–48 ms`).
 
-![Живые метрики и Interactions](deploy/screenshots/localmetrics.jpg)
+![Живые метрики и Interactions на catalog.html](deploy/screenshots/localmetrics.jpg)
 
 ---
 
-### 5. Ручные проверки
+### 4. Ручные проверки
 
 | Проверка | Страница / ресурс | Результат | Комментарий |
 | :--- | :--- | :---: | :--- |
 | Атрибут `lang` у `<html>` | Основные HTML-страницы | Есть | Указан `lang="ru"` |
-| Теги `<title>` и `<meta name="description">` | Публичные страницы | Есть | Настроены заголовки и описания; SEO Lighthouse (63–66) указывает на зоны улучшения |
-| Директива `noindex` | `login.html`, `cart.html`, `account.html` | Есть | Служебные и приватные страницы закрыты от индексации |
-| Файл `robots.txt` | `/robots.txt` | Есть | Доступен по корню сайта, содержит директивы и ссылку на `sitemap.xml` |
-| Файл `sitemap.xml` | `/sitemap.xml` | Есть | Доступен по корню сайта, перечисляет публичные страницы |
-| Навигация с клавиатуры (`Tab`) | Главная и основные страницы | Проверено | Фокус последовательно проходит по интерактивным элементам |
-| Мобильная адаптивность (`Ctrl+Shift+M`) | Все страницы | Частично / требует доработки | Вёрстка ориентирована на десктоп; адаптация под узкие экраны вынесена в нерешённые задачи[cite: 16, 20, 33, 34, 35, 36] |
+| Теги `<title>` и `<meta name="description">` | Публичные страницы | Есть | Заполнены; SEO Lighthouse (63–66) указывает на области для улучшения |
+| Директива `noindex` | `login.html`, `cart.html`, `account.html` | Есть | Приватные и служебные страницы закрыты от индексации |
+| Файл `robots.txt` | `/robots.txt` | Есть | Открывается по корню сайта, содержит директивы и ссылку на `sitemap.xml` |
+| Файл `sitemap.xml` | `/sitemap.xml` | Есть | Открывается по корню сайта, перечисляет публичные страницы |
+| Навигация с клавиатуры (`Tab`) | Главная и основные страницы | Проверено | Фокус последовательно переходит по интерактивным элементам |
+| Мобильная адаптивность (`Ctrl+Shift+M`) | Все страницы | Требует доработки | Вёрстка ориентирована на десктоп; адаптация под узкие экраны вынесена в нерешённые задачи |
 
 ---
 
-### 6. Сравнение с сайтом-аналогом в PageSpeed Insights
+### 5. Сравнение с сайтом-аналогом в PageSpeed Insights
 
-Для сравнения выбран сайт тематики ароматов и свечей **`https://aromateplo.ru/`** (`pagespeed.web.dev`)[cite: 37, 39, 40]:
+Для сравнения выбран тематический магазин свечей и ароматов **`https://aromateplo.ru/`** (`pagespeed.web.dev`):
 
-* **Полевые данные (CrUX):** отсутствуют («Нет данных») для анализируемого URL[cite: 39, 40].
-* **Компьютер (Desktop Lighthouse):** Performance — **80**, Accessibility — **83**, Best Practices — **96**, SEO — **100**; FCP — **0,6 сек.**, LCP — **2,3 сек.**[cite: 39].
-* **Мобильные устройства (Mobile Lighthouse):** Performance — **59**, Accessibility — **87**, Best Practices — **96**, SEO — **100**; FCP — **2,2 сек.**, LCP — **11,5 сек.**[cite: 40].
+* **Полевые данные (CrUX):** отсутствуют («Нет данных»).
+* **Компьютер (Desktop Lighthouse):** Performance — **80**, Accessibility — **83**, Best Practices — **96**, SEO — **100**; FCP — **0,6 сек.**, LCP — **2,3 сек.**.
+* **Мобильные устройства (Mobile Lighthouse):** Performance — **59**, Accessibility — **87**, Best Practices — **96**, SEO — **100**; FCP — **2,2 сек.**, LCP — **11,5 сек.**.
 
 | Показатель | `AromaHome` (Desktop, локальный прод) | `aromateplo.ru` (Desktop, PSI) | `aromateplo.ru` (Mobile, PSI) |
 | :--- | :---: | :---: | :---: |
@@ -139,25 +184,36 @@
 | **Accessibility** | 100 | 83 | 87 |
 | **Best Practices** | 96 | 96 | 96 |
 | **SEO** | 63–66 | 100 | 100 |
-| **LCP (в живых метриках / PSI)** | 0.64 s (`catalog.html`) | 2,3 сек. | 11,5 сек.[cite: 2, 3, 4, 5, 6, 7, 38, 39, 40] |
+| **LCP (в живых метриках / PSI)** | 0.64 s (`catalog.html`) | 2,3 сек. | 11,5 сек. |
 
-![Сравнение в PageSpeed Insights — 1](deploy/screenshots/compare1.jpg)
-![Сравнение в PageSpeed Insights — 2](deploy/screenshots/compare2.jpg)
-![Скриншот PageSpeed Insights](deploy/screenshots/ps.png)
-![Скриншот сайта-аналога](deploy/screenshots/site.png)[cite: 41]
+**Компьютер (Desktop):**
+
+![PageSpeed Insights — Компьютер](deploy/screenshots/compare1.jpg)
+
+**Мобильные устройства (Mobile):**
+
+![PageSpeed Insights — Мобильные устройства](deploy/screenshots/compare2.jpg)
 
 **Выводы по сравнению:**
-1. По доступности (`Accessibility` **100** против **83** на десктопе) и производительности в десктопном режиме (`91–100` против `80`) наш проект показывает более высокие оценки за счёт чистой разметки и отсутствия тяжёлых сторонних виджетов/попапов[cite: 2, 3, 4, 5, 6, 7, 39].
-2. У сайта-аналога на мобильных устройствах LCP достигает **11,5 сек.** (Performance **59**), что отражает влияние крупного контента и эмуляции мобильной сети[cite: 40].
-3. Поисковая оптимизация (`SEO` **100** у аналога против **63–66** у `AromaHome`) и адаптивная мобильная вёрстка остаются сильными сторонами сайта-аналога и точками роста для нашего проекта[cite: 2, 3, 4, 5, 6, 7, 39, 40].
+1. По доступности (`Accessibility` **100** против **83** на десктопе) и производительности на десктопе (`91–100` против `80`) наш проект показывает более высокие оценки за счёт чистой разметки и отсутствия тяжёлых сторонних виджетов.
+2. У сайта-аналога на мобильных устройствах LCP достигает **11,5 сек.** (Performance **59**), что отражает влияние крупного контента и эмуляции мобильной сети.
+3. Поисковая оптимизация (`SEO` **100** у аналога против **63–66** у `AromaHome`) и мобильная адаптивность остаются сильными сторонами сайта-аналога и задачами для дальнейшего развития проекта.
 
 ---
 
-### 7. Найденные проблемы, приоритеты и оставшиеся задачи
+### 6. Найденные проблемы, приоритеты и оставшиеся задачи
 
 | Приоритет | Проблема | Страница / область | Влияние | Сложность | Статус / способ исправления |
 | :---: | :--- | :--- | :---: | :---: | :--- |
-| 1 | Обрыв HTML-файлов и рассинхрон собранного CSS | `index.html`, `cart.html`, `account.html`, `output.css` | Высокое | Средняя | **Исправлено:** восстановлены HTML-файлы, пересобран Tailwind CSS, перезапущены контейнеры[cite: 4, 41] |
-| 2 | Доступность и базовые SEO-файлы | Все страницы, `robots.txt`, `sitemap.xml` | Высокое | Низкая | **Исправлено:** добавлены `robots.txt`, `sitemap.xml`, `noindex`, `aria`-атрибуты и контраст[cite: 13] |
-| 3 | Невысокая оценка SEO в Lighthouse (63–66) | Все публичные страницы | Среднее | Низкая | **Осталось:** расширить метаописания и проверить рекомендации Lighthouse по SEO[cite: 2, 3, 4, 5, 6, 7, 16] |
-| 4 | Отсутствие полноценной мобильной адаптивности | Все страницы | Высокое | Высокая | **Осталось:** проект не публикуется в сеть; адаптация под узкие экраны вынесена в дальнейшее развитие[cite: 13, 16, 36] |
+| 1 | Обрыв HTML-файлов и рассинхрон собранного CSS | `index.html`, `cart.html`, `account.html`, `output.css` | Высокое | Средняя | **Исправлено:** восстановлены HTML-файлы, пересобран Tailwind CSS, перезапущены контейнеры |
+| 2 | Доступность и базовые SEO-файлы | Все страницы, `robots.txt`, `sitemap.xml` | Высокое | Низкая | **Исправлено:** добавлены `robots.txt`, `sitemap.xml`, `noindex`, `aria`-атрибуты и контраст |
+| 3 | Невысокая оценка SEO в Lighthouse (63–66) | Все публичные страницы | Среднее | Низкая | **Осталось:** расширить метаописания и проверить рекомендации Lighthouse по SEO |
+| 4 | Отсутствие полноценной мобильной адаптивности | Все страницы | Высокое | Высокая | **Осталось:** проект не публикуется в сеть; адаптация под узкие экраны вынесена в дальнейшее развитие |
+
+---
+
+### 7. Выводы по результатам аудита
+
+* **Состояние проекта:** локальный продакшен-стенд (`AromaHome` на Docker Compose с `app` и `nginx`) работает корректно, основные страницы восстановлены и пересобраны, все проверенные страницы в Lighthouse получили **100** по `Accessibility`, **96** по `Best Practices` и **91–100** по `Performance`.
+* **Живые метрики и отзывчивость:** на странице `catalog.html` показатели **LCP (`0.64 s`)**, **CLS (`0.00`)** и **INP (`48 ms`)** находятся в зелёной зоне («хорошо»).
+* **Сравнение с аналогом и дальнейшие шаги:** по доступности и десктопной производительности `AromaHome` опережает `aromateplo.ru` (`80` на десктопе и `59` на мобильных), тогда как по **SEO** (`63–66` против `100`) и адаптивной вёрстке под мобильные устройства остаются задачи на будущее (проект в открытый интернет не публикуется).
