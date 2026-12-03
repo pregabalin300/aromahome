@@ -32,56 +32,56 @@
 #### `index.html` — ДО и ПОСЛЕ
 **До:**
 
-![index.html — до](deploy/screenshots/indexbefore.jpg)
+![index.html — до](/deploy/screenshots/indexbefore.jpg)
 
 **После:**
 
-![index.html — после](deploy/screenshots/indexafter.jpg)
+![index.html — после](/deploy/screenshots/indexafter.jpg)
 
 #### `catalog.html` — ДО и ПОСЛЕ
 **До:**
 
-![catalog.html — до](deploy/screenshots/catalogbefore.jpg)
+![catalog.html — до](/deploy/screenshots/catalogbefore.jpg)
 
 **После:**
 
-![catalog.html — после](deploy/screenshots/catalogafter.jpg)
+![catalog.html — после](/deploy/screenshots/catalogafter.jpg)
 
 #### `about.html` — ДО и ПОСЛЕ
 **До:**
 
-![about.html — до](deploy/screenshots/aboutbefore.jpg)
+![about.html — до](/deploy/screenshots/aboutbefore.jpg)
 
 **После:**
 
-![about.html — после](deploy/screenshots/aboutafter.jpg)
+![about.html — после](/deploy/screenshots/aboutafter.jpg)
 
 #### `delivery.html` — ДО и ПОСЛЕ
 **До:**
 
-![delivery.html — до](deploy/screenshots/deliverybefore.jpg)
+![delivery.html — до](/deploy/screenshots/deliverybefore.jpg)
 
 **После:**
 
-![delivery.html — после](deploy/screenshots/deliveryafter.jpg)
+![delivery.html — после](/deploy/screenshots/deliveryafter.jpg)
 
 #### `contacts.html` — ДО и ПОСЛЕ
 **До:**
 
-![contacts.html — до](deploy/screenshots/contactsbefore.jpg)
+![contacts.html — до](/deploy/screenshots/contactsbefore.jpg)
 
 **После:**
 
-![contacts.html — после](deploy/screenshots/contactsafter.jpg)
+![contacts.html — после](/deploy/screenshots/contactsafter.jpg)
 
 #### `product.html?id=1` — ДО и ПОСЛЕ
 **До:**
 
-![product.html?id=1 — до](deploy/screenshots/product1before.jpg)
+![product.html?id=1 — до](/deploy/screenshots/product1before.jpg)
 
 **После:**
 
-![product.html?id=1 — после](deploy/screenshots/product1after.jpg)
+![product.html?id=1 — после](/deploy/screenshots/product1after.jpg)
 
 ---
 
@@ -97,7 +97,7 @@
 
 В разделе **Interactions** зафиксированы отклики на действия пользователя (`pointer` по элементам фильтров, ползунку цены и селекту сортировки в диапазоне `8–48 ms`).
 
-![Живые метрики и Interactions на catalog.html](deploy/screenshots/localmetrics.jpg)
+![Живые метрики и Interactions на catalog.html](/deploy/screenshots/localmetrics.jpg)
 
 ---
 
@@ -133,11 +133,11 @@
 
 **Компьютер (Desktop):**
 
-![PageSpeed Insights — Компьютер](deploy/screenshots/compare1.jpg)
+![PageSpeed Insights — Компьютер](/deploy/screenshots/compare1.jpg)
 
 **Мобильные устройства (Mobile):**
 
-![PageSpeed Insights — Мобильные устройства](deploy/screenshots/compare2.jpg)
+![PageSpeed Insights — Мобильные устройства](/deploy/screenshots/compare2.jpg)
 
 **Выводы по сравнению:**
 1. По доступности (`Accessibility` **100** против **83** на десктопе) и производительности на десктопе (`91–100` против `80`) наш проект показывает более высокие оценки за счёт чистой разметки и отсутствия тяжёлых сторонних виджетов.
